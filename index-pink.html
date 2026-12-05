@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're Invited</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Marcellus&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--s:1;--ink:#373737;--ink2:#3e282d;--brown:#4b3f22;--blue:#cd8f9e;--blue2:#ae858f;--cream:#f3efe4;--btn:#ae8892}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:Bellefair,Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.caps{font-family:Marcellus,Georgia,serif;text-transform:uppercase;letter-spacing:.12em}
+.script{font-family:"Pinyon Script",cursive;font-weight:400}
+.page{display:none;min-height:100vh;animation:pg .7s ease both}
+.page.on{display:block}
+@keyframes pg{from{opacity:0}to{opacity:1}}
+.rv{opacity:0;translate:0 26px;transition:opacity .9s ease,translate .9s ease}
+.rv.in{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:0 0;transition:none}.page{animation:none}}
+svg{display:block;overflow:visible}
+.sh{filter:drop-shadow(0 6px 8px rgba(40,50,70,.28))}
+.shs{filter:drop-shadow(0 3px 4px rgba(40,50,70,.25))}
+.wc{filter:url(#wc)}
+
+/* ---------- envelope page ---------- */
+#p-envelope.on{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;text-align:center}
+#p-envelope .yr{font-size:clamp(34px,5.4vw,46px);line-height:1;color:var(--ink2);margin:0}
+#p-envelope .inv{font-size:clamp(26px,4.4vw,35px);color:var(--ink2);margin:14px 0 22px;letter-spacing:.1em}
+.env-btn{position:relative;width:min(480px,82vw);aspect-ratio:480/361;transition:scale .5s ease,opacity .5s ease}
+.env-btn:hover{scale:1.02}
+.env-btn.open{scale:1.12;opacity:0}
+.env-btn svg{position:absolute}
+.tap{margin:44px 0 0;font-size:clamp(15px,2.6vw,21px);color:var(--ink2);letter-spacing:.1em}
+
+/* ---------- main collage ---------- */
+.stage-wrap{position:relative;height:calc(3416px*var(--s));overflow:hidden}
+.stage{position:absolute;left:50%;top:0;width:1024px;height:3416px;margin-left:-512px;transform:scale(var(--s));transform-origin:50% 0}
+.a{position:absolute}
+.c{text-align:center;margin:0;white-space:nowrap}
+.pol{background:linear-gradient(170deg,#fcfcfa,#efefec);padding:16px 16px 64px;box-shadow:0 8px 18px rgba(30,40,60,.28),0 1px 2px rgba(0,0,0,.2)}
+.photo{box-shadow:inset 0 0 0 1px rgba(0,0,0,.07),inset 0 2px 8px rgba(0,0,0,.08);width:100%;background:linear-gradient(160deg,#e5cad1,#f5edef 52%,#ddd5c5);background-size:cover;background-position:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#ad808b;font-family:Marcellus,serif;font-size:13px;letter-spacing:.2em}
+.photo.has>*{display:none}
+.photo svg{width:44px;height:44px;opacity:.75}
+.record{border-radius:50%}
+.record .disc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#0c0c0c 0 2px,#1d1d1d 2px 3px),#111;box-shadow:0 8px 16px rgba(0,0,0,.4)}
+.record .disc:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 12%,rgba(255,255,255,.2) 18%,transparent 26% 60%,rgba(255,255,255,.16) 68%,transparent 76%)}
+.record .spin{position:absolute;inset:0;animation:spin 5s linear infinite;animation-play-state:paused}
+.record.playing .spin{animation-play-state:running}
+@keyframes spin{to{rotate:360deg}}
+.record .lab{position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2e2ae,#b8985a 60%,#8a6c33);box-shadow:inset 0 0 0 5px rgba(255,255,255,.18),0 0 0 3px #2a2a2a}
+.record .lab i{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px;border-radius:50%;background:#2c2a26}
+.record .lab i:after{content:"";position:absolute;left:15px;top:11px;border:8px solid transparent;border-left:12px solid #fff;border-right:0}
+.record.playing .lab i:after{left:12px;top:11px;width:5px;height:16px;border:0;border-left:5px solid #fff;border-right:5px solid #fff}
+.hit{display:block;transition:scale .3s ease}
+.hit:hover{scale:1.03}
+.hit[href="#details"] p,.hit[href="#rsvp"] p{text-shadow:0 1px 2px rgba(110,40,60,.5)}
+.cd{display:flex;justify-content:center;gap:0;color:#555}
+.cd div{width:136px;text-align:center}
+.cd i{font:78px/1 Bellefair,serif;font-style:normal;width:22px;text-align:center;margin-top:-8px}
+.cd b{display:block;font:400 78px/1 Bellefair,serif}
+.cd span{display:block;margin-top:12px;font:22px Bellefair,serif;letter-spacing:.02em}
+.cd div:last-child b{color:#b5aa98}
+
+/* ---------- footer ---------- */
+.foot{background:var(--blue2);color:#fff;position:relative;overflow:hidden;text-align:center;padding:44px 20px 0;min-height:281px}
+.foot .names{font-size:clamp(34px,5vw,44px);line-height:1.1;margin:6px 0 0}
+.foot .caps{font-size:16px;letter-spacing:.14em}
+.foot p{margin:0}
+.foot .q{font-size:18px;line-height:1.35;margin:10px 0 18px;letter-spacing:.03em}
+.foot .back{display:inline-block;margin:18px 0 0;font-size:16px}
+.foot .back:hover{opacity:.75}
+.foot .lf{position:absolute;bottom:-6px;width:150px;height:200px;color:#fff;opacity:.95}
+.foot .lf.l{left:max(8px,calc(50% - 500px))}
+.foot .lf.r{right:max(8px,calc(50% - 500px));transform:scaleX(-1)}
+.foot .dove{position:absolute;top:44px;width:70px;height:52px;color:#fff}
+.foot .dove.l{left:calc(50% - 250px)}
+.foot .dove.r{right:calc(50% - 250px);transform:scaleX(-1)}
+.foot .fseal{margin:16px auto 0;width:300px;height:60px}
+@media(max-width:640px){.foot .lf{width:90px;height:120px;opacity:.6}.foot .dove{display:none}}
+
+/* ---------- sub pages ---------- */
+.banner{position:relative;height:281px;background:linear-gradient(115deg,#f6f3ea 0%,#efebdf 30%,#f8f6ee 44%,#ece8dc 60%,#f4f1e7 100%);overflow:hidden;text-align:center;padding-top:44px}
+.banner .caps{font-size:16px;letter-spacing:.2em;color:#5a5a5a;margin:0}
+.banner h1{font-size:clamp(70px,11vw,96px);line-height:1;margin:14px 0 0;color:#4f4f4f}
+.banner .wash{position:absolute;left:-2%;bottom:-8px;width:104%;height:120px}
+.banner .bq{position:absolute;top:-14px;width:190px;height:190px}
+.banner .bq.l{left:max(0px,calc(50% - 500px))}
+.banner .bq.r{right:max(0px,calc(50% - 500px));transform:scaleX(-1)}
+@media(max-width:640px){.banner .bq{width:110px;height:110px}}
+.col{max-width:500px;margin:0 auto;padding:44px 22px 60px;text-align:center;font-size:18px;line-height:1.45;letter-spacing:.02em;color:#555}
+.col p{margin:0 0 14px}
+.col h2{font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(46px,8vw,58px);line-height:1.05;margin:26px 0 14px;color:#555}
+.col h3{font:400 19px Marcellus,serif;letter-spacing:.1em;text-transform:uppercase;margin:34px 0 6px;color:#4a4a4a}
+.col .ico{width:150px;height:96px;margin:6px auto 18px;color:#927179}
+.col .div{width:150px;height:26px;margin:48px auto 22px;color:#ac8790}
+.col .rule{width:130px;height:1px;background:#bfc2c4;margin:50px auto 30px}
+.btn{display:inline-block;min-width:300px;padding:15px 30px;margin:18px 0 6px;border-radius:9px;background:var(--btn);color:#f7f5f5;font:17px Marcellus,serif;letter-spacing:.2em;text-transform:uppercase;transition:background .25s}
+.btn:hover{background:#a17681}
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:54px 10px;max-width:440px;margin:36px auto 0}
+.tl svg{width:118px;height:118px;margin:0 auto 14px;color:#5f646a}
+.tl b{display:block;font:400 21px Marcellus,serif;color:#4a4a4a;letter-spacing:.03em}
+.pal{display:flex;justify-content:center;gap:14px;margin:30px 0 0}
+.pal i{width:50px;height:60px;border-radius:25px 25px 6px 6px;border:3px solid #f1f0ee;box-shadow:0 0 0 1px #e3e1dc}
+.faq h3{margin-top:44px}
+.pol.st{width:min(330px,80vw);margin:8px auto 34px;position:relative}
+.pol.st .photo{aspect-ratio:1/1}
+.quote{font-size:clamp(30px,5.4vw,38px);line-height:1.1;color:#666;margin:10px 0 0}
+
+/* ---------- rsvp form ---------- */
+form{max-width:500px;margin:54px auto 0;text-align:left;font-size:21px;color:#555}
+form label,form legend{display:block;margin:0 0 10px;padding:0}
+form fieldset{border:0;padding:0;margin:0 0 34px}
+.fld{margin:0 0 42px}
+input[type=text]{width:100%;height:52px;border:1px solid #9a9a9a;border-radius:8px;padding:0 14px;font:19px Bellefair,serif;color:#333;background:#fff}
+input[type=text]:focus{outline:2px solid var(--btn);outline-offset:1px}
+.opt{display:flex;align-items:center;gap:12px;background:#eaeaea;border-radius:6px;padding:16px 16px;margin:0 0 11px;cursor:pointer;color:#666;transition:background .2s}
+.opt:hover{background:#e1e1e1}
+.opt input{width:20px;height:20px;accent-color:#9b6573;margin:0}
+.opt.radio input{position:absolute;opacity:0}
+.opt.radio:has(input:checked){background:#e3ccd2;color:#333}
+.opt.radio:has(input:focus-visible){outline:2px solid var(--btn)}
+.submit{width:100%;height:60px;border-radius:14px;background:#e9e5df;font:22px Bellefair,serif;color:#444;margin-top:14px;transition:background .25s}
+.submit:hover{background:#ddd7cf}
+.err{color:#a14a3c;font-size:16px;margin:8px 0 0;min-height:20px}
+.note{text-align:center;font-size:14px;color:#777;margin:12px 0 0}
+.thanks{display:none;text-align:center;padding:40px 0}
+.done form{display:none}.done .thanks{display:block}
+</style>
+</head>
+<body>
+
+<!-- ============ shared artwork (original SVG, drawn for this page) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <linearGradient id="gPetal" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#9f9068"/><stop offset=".38" stop-color="#d3c8a6"/><stop offset=".7" stop-color="#f3eedd"/><stop offset="1" stop-color="#fffefa"/></linearGradient>
+  <linearGradient id="gBlue" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fbeef2"/><stop offset=".2" stop-color="#e6adc3"/><stop offset=".62" stop-color="#c26a92"/><stop offset="1" stop-color="#9a446e"/></linearGradient>
+  <linearGradient id="gBlueD" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#cf8fae"/><stop offset="1" stop-color="#87385f"/></linearGradient>
+  <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#637f60"/><stop offset=".5" stop-color="#9fb497"/><stop offset="1" stop-color="#78936f"/></linearGradient>
+  <radialGradient id="gGold" cx="36%" cy="30%" r="80%"><stop offset="0" stop-color="#f6e8b8"/><stop offset=".45" stop-color="#cfae62"/><stop offset="1" stop-color="#8a6a28"/></radialGradient>
+  <radialGradient id="gGold2" cx="40%" cy="34%" r="75%"><stop offset="0" stop-color="#e9d597"/><stop offset=".6" stop-color="#c09d52"/><stop offset="1" stop-color="#94732e"/></radialGradient>
+  <linearGradient id="gSatin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9d0d6"/><stop offset=".35" stop-color="#ce9da9"/><stop offset=".7" stop-color="#d4a8b3"/><stop offset="1" stop-color="#dab4be"/></linearGradient>
+  <linearGradient id="gSatinD" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ca98a4"/><stop offset=".5" stop-color="#ce9fab"/><stop offset="1" stop-color="#a76d7b"/></linearGradient>
+  <linearGradient id="gShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>
+  <linearGradient id="gShade2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".08"/></linearGradient>
+  <!-- handmade paper: lit fibre texture + soft mottling -->
+  <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="4" seed="5" result="n"/><feDiffuseLighting in="n" surfaceScale="1.1" diffuseConstant="1.45" lighting-color="#fff" result="l"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting><feBlend in="SourceGraphic" in2="l" mode="multiply" result="m"/><feTurbulence type="fractalNoise" baseFrequency=".016" numOctaves="3" seed="12" result="n2"/><feColorMatrix in="n2" values="0 0 0 0 .55 0 0 0 0 .2 0 0 0 0 .32 0 0 0 .4 -.16" result="mo"/><feMerge result="mm"><feMergeNode in="m"/><feMergeNode in="mo"/></feMerge><feComposite in="mm" in2="SourceGraphic" operator="in"/></filter>
+  <filter id="grainc" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="4" seed="8" result="n"/><feDiffuseLighting in="n" surfaceScale=".45" diffuseConstant="1.17" lighting-color="#fff" result="l"><feDistantLight azimuth="235" elevation="60"/></feDiffuseLighting><feBlend in="SourceGraphic" in2="l" mode="multiply" result="m"/><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="3" seed="3" result="n2"/><feColorMatrix in="n2" values="0 0 0 0 .5 0 0 0 0 .42 0 0 0 0 .26 0 0 0 .3 -.13" result="mo"/><feMerge result="mm"><feMergeNode in="m"/><feMergeNode in="mo"/></feMerge><feComposite in="mm" in2="SourceGraphic" operator="in"/></filter>
+  <filter id="torn" x="-4%" y="-6%" width="108%" height="112%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="11" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="4" seed="2" result="f"/><feDiffuseLighting in="f" surfaceScale=".45" diffuseConstant="1.17" lighting-color="#fff" result="l"><feDistantLight azimuth="235" elevation="60"/></feDiffuseLighting><feBlend in="d" in2="l" mode="multiply" result="m"/><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="3" seed="6" result="n2"/><feColorMatrix in="n2" values="0 0 0 0 .5 0 0 0 0 .42 0 0 0 0 .26 0 0 0 .3 -.13" result="mo"/><feMerge result="mm"><feMergeNode in="m"/><feMergeNode in="mo"/></feMerge><feComposite in="mm" in2="d" operator="in"/></filter>
+  <!-- watercolour: wobbly edge, pale blooms, pigment grain -->
+  <filter id="wc" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation=".25" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".1" numOctaves="4" seed="21" result="n2"/><feColorMatrix in="n2" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -1.4 .72" result="w"/><feComposite in="w" in2="b" operator="in" result="wl"/><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="n3"/><feColorMatrix in="n3" values="0 0 0 0 .22 0 0 0 0 .22 0 0 0 0 .3 0 0 0 .28 -.09" result="g"/><feComposite in="g" in2="b" operator="in" result="gl"/><feMerge><feMergeNode in="b"/><feMergeNode in="wl"/><feMergeNode in="gl"/></feMerge></filter>
+  <filter id="wcf" x="-5%" y="-40%" width="110%" height="180%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .05" numOctaves="5" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="58" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="1.1" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".03 .09" numOctaves="4" seed="5" result="n2"/><feColorMatrix in="n2" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -1.8 1" result="w"/><feComposite in="w" in2="b" operator="in" result="wl"/><feMerge><feMergeNode in="b"/><feMergeNode in="wl"/></feMerge></filter>
+  <filter id="wc2" x="-14%" y="-14%" width="128%" height="128%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="2.2" result="er"/><feComposite in="SourceAlpha" in2="er" operator="out" result="ring"/><feGaussianBlur in="ring" stdDeviation="1.1" result="ringb"/><feColorMatrix in="ringb" values="0 0 0 0 .5 0 0 0 0 .2 0 0 0 0 .3 0 0 0 .6 0" result="edge"/><feComposite in="edge" in2="SourceAlpha" operator="in" result="edgec"/><feMerge result="src"><feMergeNode in="SourceGraphic"/><feMergeNode in="edgec"/></feMerge><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="14" result="n"/><feDisplacementMap in="src" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation=".5" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" seed="30" result="n2"/><feColorMatrix in="n2" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -2.2 1.25" result="w"/><feComposite in="w" in2="b" operator="in" result="wl"/><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3" result="n3"/><feColorMatrix in="n3" values="0 0 0 0 .35 0 0 0 0 .15 0 0 0 0 .22 0 0 0 .3 -.1" result="g"/><feComposite in="g" in2="b" operator="in" result="gl"/><feMerge><feMergeNode in="b"/><feMergeNode in="wl"/><feMergeNode in="gl"/></feMerge></filter>
+  <linearGradient id="gWash" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dde3"/><stop offset=".4" stop-color="#e3a9b8"/><stop offset=".75" stop-color="#cf8399"/><stop offset="1" stop-color="#ebc0cb"/></linearGradient>
+  <linearGradient id="gWashD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cd7d94"/><stop offset=".5" stop-color="#e4abb9"/><stop offset="1" stop-color="#b6627a"/></linearGradient>
+  <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.2"/></filter>
+  <filter id="bevel" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/><feSpecularLighting in="b" surfaceScale="7" specularConstant=".85" specularExponent="16" lighting-color="#fff4cf" result="sp"><feDistantLight azimuth="225" elevation="48"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k2="1" k3="1"/></filter>
+
+  <!-- blue blossom -->
+  <path id="bfp" d="M0 0C-13-10-18-30-9-42C-5-47-2-50 0-55C2-50 5-47 9-42C18-30 13-10 0 0Z"/>
+  <g id="bf">
+    <g fill="url(#gBlueD)" opacity=".8" transform="rotate(36) scale(.86)"><use href="#bfp"/><use href="#bfp" transform="rotate(72)"/><use href="#bfp" transform="rotate(144)"/><use href="#bfp" transform="rotate(216)"/><use href="#bfp" transform="rotate(288)"/></g>
+    <g fill="url(#gBlue)" stroke="#8a3a61" stroke-width=".5" stroke-opacity=".6"><use href="#bfp"/><use href="#bfp" transform="rotate(72)"/><use href="#bfp" transform="rotate(144)"/><use href="#bfp" transform="rotate(216)"/><use href="#bfp" transform="rotate(288)"/></g>
+    <g stroke="#85375d" stroke-width=".7" opacity=".45" fill="none"><path d="M0-8V-44M7.600-2.500L42-13.600M4.700 6.500L26 35.600M-4.700 6.500L-26 35.600M-7.600-2.500L-42-13.600"/></g>
+    <circle r="7.500" fill="#f6efc8"/><g fill="#c7a548"><circle cy="-3.500" r="1.500"/><circle cx="3.300" cy="-1.100" r="1.500"/><circle cx="2.100" cy="2.800" r="1.500"/><circle cx="-2.100" cy="2.800" r="1.500"/><circle cx="-3.300" cy="-1.100" r="1.500"/></g><circle r="1.600" fill="#8f7430"/>
+  </g>
+  <!-- carnation: ruffled, serrated petals in six rings -->
+  <linearGradient id="gCarn" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#c46a85"/><stop offset=".45" stop-color="#e9a6b7"/><stop offset=".8" stop-color="#f9dde4"/><stop offset="1" stop-color="#fff4f6"/></linearGradient>
+  <radialGradient id="gCarnCore"><stop offset="0" stop-color="#b24a6b" stop-opacity=".6"/><stop offset=".6" stop-color="#c9728b" stop-opacity=".22"/><stop offset="1" stop-color="#c9728b" stop-opacity="0"/></radialGradient>
+  <g id="cp0"><path d="M0 0C-15.1 -12.0 -25.3 -28.1 -24.1 -40.1L-20.4 -40.7L-20.0 -49.1L-14.6 -45.8L-12.3 -52.0L-7.6 -49.0L-4.1 -52.6L0.0 -49.5L4.2 -54.3L7.7 -49.7L11.9 -50.5L14.5 -45.3L18.8 -46.3L20.7 -41.5L24.5 -40.8C25.8 -28.6 15.3 -12.2 0 0Z" fill="url(#gCarn)" stroke="#b05c75" stroke-width=".8" stroke-opacity=".5"/><path d="M0-8L-12.6 -41.3M0-8L-4.5 -43.0M0-8L4.5 -43.0M0-8L12.6 -41.3" fill="none" stroke="#c0718a" stroke-width=".7" opacity=".4"/></g><g id="cp1"><path d="M0 0C-14.7 -11.7 -24.6 -27.3 -23.4 -39.0L-21.0 -41.9L-20.0 -49.2L-14.8 -46.4L-12.4 -52.4L-7.4 -47.5L-4.0 -52.0L0.0 -49.5L4.0 -52.2L7.4 -47.6L12.1 -51.1L14.2 -44.4L19.3 -47.5L20.2 -40.4L24.8 -41.2C26.0 -28.9 15.4 -12.4 0 0Z" fill="url(#gCarn)" stroke="#b05c75" stroke-width=".8" stroke-opacity=".5"/><path d="M0-8L-12.6 -41.3M0-8L-4.5 -43.0M0-8L4.5 -43.0M0-8L12.6 -41.3" fill="none" stroke="#c0718a" stroke-width=".7" opacity=".4"/></g><g id="cp2"><path d="M0 0C-15.1 -12.1 -25.4 -28.2 -24.2 -40.3L-20.5 -41.0L-19.4 -47.6L-14.8 -46.4L-12.2 -51.9L-7.5 -47.9L-4.3 -55.7L0.0 -51.1L4.3 -55.1L7.7 -49.4L12.1 -51.3L14.4 -45.1L19.1 -46.9L19.7 -39.4L24.6 -41.0C25.9 -28.7 15.3 -12.3 0 0Z" fill="url(#gCarn)" stroke="#b05c75" stroke-width=".8" stroke-opacity=".5"/><path d="M0-8L-12.6 -41.3M0-8L-4.5 -43.0M0-8L4.5 -43.0M0-8L12.6 -41.3" fill="none" stroke="#c0718a" stroke-width=".7" opacity=".4"/></g><g id="cp3"><path d="M0 0C-15.0 -12.0 -25.2 -28.0 -24.0 -40.0L-20.8 -41.6L-19.2 -47.3L-15.1 -47.4L-12.6 -53.3L-7.3 -47.0L-4.1 -52.7L0.0 -50.8L4.2 -53.7L7.8 -50.3L12.2 -51.6L14.2 -44.6L19.6 -48.1L20.7 -41.4L23.8 -39.6C25.0 -27.7 14.9 -11.9 0 0Z" fill="url(#gCarn)" stroke="#b05c75" stroke-width=".8" stroke-opacity=".5"/><path d="M0-8L-12.6 -41.3M0-8L-4.5 -43.0M0-8L4.5 -43.0M0-8L12.6 -41.3" fill="none" stroke="#c0718a" stroke-width=".7" opacity=".4"/></g>
+  <g id="carn"><use href="#cp0" transform="rotate(-5) scale(1)"/><use href="#cp1" transform="rotate(38) scale(1)"/><use href="#cp2" transform="rotate(86) scale(1)"/><use href="#cp3" transform="rotate(123) scale(1)"/><use href="#cp0" transform="rotate(155) scale(1)"/><use href="#cp1" transform="rotate(197) scale(1)"/><use href="#cp2" transform="rotate(235) scale(1)"/><use href="#cp3" transform="rotate(275) scale(1)"/><use href="#cp0" transform="rotate(324) scale(1)"/><use href="#cp1" transform="rotate(16) scale(0.82)"/><use href="#cp2" transform="rotate(66) scale(0.82)"/><use href="#cp3" transform="rotate(109) scale(0.82)"/><use href="#cp0" transform="rotate(151) scale(0.82)"/><use href="#cp1" transform="rotate(203) scale(0.82)"/><use href="#cp2" transform="rotate(241) scale(0.82)"/><use href="#cp3" transform="rotate(292) scale(0.82)"/><use href="#cp0" transform="rotate(330) scale(0.82)"/><use href="#cp1" transform="rotate(7) scale(0.64)"/><use href="#cp2" transform="rotate(56) scale(0.64)"/><use href="#cp3" transform="rotate(108) scale(0.64)"/><use href="#cp0" transform="rotate(168) scale(0.64)"/><use href="#cp1" transform="rotate(217) scale(0.64)"/><use href="#cp2" transform="rotate(263) scale(0.64)"/><use href="#cp3" transform="rotate(321) scale(0.64)"/><use href="#cp0" transform="rotate(27) scale(0.47)"/><use href="#cp1" transform="rotate(89) scale(0.47)"/><use href="#cp2" transform="rotate(154) scale(0.47)"/><use href="#cp3" transform="rotate(212) scale(0.47)"/><use href="#cp0" transform="rotate(265) scale(0.47)"/><use href="#cp1" transform="rotate(336) scale(0.47)"/><use href="#cp2" transform="rotate(9) scale(0.32)"/><use href="#cp3" transform="rotate(81) scale(0.32)"/><use href="#cp0" transform="rotate(159) scale(0.32)"/><use href="#cp1" transform="rotate(226) scale(0.32)"/><use href="#cp2" transform="rotate(298) scale(0.32)"/><use href="#cp3" transform="rotate(35) scale(0.18)"/><use href="#cp0" transform="rotate(125) scale(0.18)"/><use href="#cp1" transform="rotate(221) scale(0.18)"/><use href="#cp2" transform="rotate(307) scale(0.18)"/><circle r="32" fill="url(#gCarnCore)"/></g>
+  <g id="leaf"><path d="M0 0C10-15 36-17 54 0C36 15 10 13 0 0Z"/><path d="M2 0C20-3 38-3 52 0M14-1L22-8M24-1.500L33-8M34-1.500L42-6M16 0L24 6M27 0L35 6" fill="none" stroke="#56704f" stroke-width=".7" opacity=".6"/></g>
+  <!-- baby's breath sprig, grows upward from 0,0 -->
+  <g id="gyp">
+    <path d="M0 0C-2-30 4-60 0-95M0-40C-12-52-20-60-26-76M0-55C10-66 18-72 24-88M0-75C-6-84-8-92-10-104M-13-58C-22-58-28-60-36-58M12-68C22-66 28-68 34-64M0-84C4-94 6-100 8-108M-20-68C-24-74-22-82-17-93M18-78C20-86 18-94 15-103" fill="none" stroke="#8c9b7e" stroke-width="1.500" stroke-linecap="round"/>
+    <g fill="#fdfcf5" stroke="#bfc3aa" stroke-width=".9"><circle cy="-98" r="6.500"/><circle cx="-26" cy="-80" r="6"/><circle cx="24" cy="-92" r="6"/><circle cx="-10" cy="-108" r="5.500"/><circle cx="-38" cy="-58" r="5"/><circle cx="36" cy="-63" r="5"/><circle cx="9" cy="-112" r="4.500"/><circle cx="-17" cy="-95" r="4.200"/><circle cx="15" cy="-105" r="4.200"/></g>
+    <g fill="#e9e3c4" opacity=".9"><circle cx="-1.500" cy="-96.500" r="3"/><circle cx="-27" cy="-79" r="2.700"/><circle cx="23" cy="-91" r="2.700"/><circle cx="-11" cy="-107" r="2.400"/><circle cx="-38.500" cy="-57.500" r="2.200"/><circle cx="35.500" cy="-62.500" r="2.200"/></g>
+    <g fill="#c9b866"><circle cy="-98" r="1.500"/><circle cx="-26" cy="-80" r="1.400"/><circle cx="24" cy="-92" r="1.400"/><circle cx="-10" cy="-108" r="1.200"/><circle cx="-38" cy="-58" r="1.200"/><circle cx="36" cy="-63" r="1.200"/><circle cx="9" cy="-112" r="1"/></g>
+  </g>
+  <!-- bouquet, about 240x240 -->
+  <g id="bouquet">
+    <use href="#gyp" transform="translate(70,120) rotate(-55)"/><use href="#gyp" transform="translate(120,150) rotate(170) scale(.95)"/><use href="#gyp" transform="translate(150,110) rotate(75) scale(.8)"/><use href="#gyp" transform="translate(95,95) rotate(-5) scale(.75)"/>
+    <g fill="url(#gLeaf)" stroke="#5f7a5a" stroke-width=".6"><use href="#leaf" transform="translate(120,130) rotate(-150)"/><use href="#leaf" transform="translate(110,140) rotate(120) scale(1.1)"/><use href="#leaf" transform="translate(135,125) rotate(35) scale(1.05)"/><use href="#leaf" transform="translate(140,105) rotate(-25) scale(.9)"/><use href="#leaf" transform="translate(100,150) rotate(75) scale(.9)"/><use href="#leaf" transform="translate(96,110) rotate(-100) scale(.7)"/></g>
+    <use href="#bf" transform="translate(160,62) scale(.72) rotate(15)"/><use href="#bf" transform="translate(196,92) scale(.5) rotate(40)"/><use href="#bf" transform="translate(126,50) scale(.46) rotate(-20)"/>
+    <ellipse cx="114" cy="128" rx="50" ry="46" fill="#6d6a52" opacity=".18"/>
+    <use href="#carn" transform="translate(112,122) scale(.98)"/>
+  </g>
+  <!-- sprig of small blue blossoms -->
+  <g id="bsprig">
+    <path d="M60 230C58 180 66 120 58 60M60 190C40 170 30 150 26 120M60 160C80 140 92 120 96 96M59 120C46 100 42 84 40 66M60 100C72 84 76 66 80 46" fill="none" stroke="#83957c" stroke-width="1.600" stroke-linecap="round"/>
+    <g fill="url(#gLeaf)"><use href="#leaf" transform="translate(60,205) rotate(-30) scale(.6)"/><use href="#leaf" transform="translate(60,180) rotate(205) scale(.55)"/><use href="#leaf" transform="translate(60,150) rotate(-140) scale(.45)"/></g>
+    <use href="#bf" transform="translate(58,50) scale(.5)"/><use href="#bf" transform="translate(24,112) scale(.44) rotate(25)"/><use href="#bf" transform="translate(98,88) scale(.44) rotate(-18)"/><use href="#bf" transform="translate(38,60) scale(.32) rotate(40)"/><use href="#bf" transform="translate(82,38) scale(.34) rotate(10)"/><use href="#bf" transform="translate(66,140) scale(.3)"/>
+  </g>
+  <!-- line-art floral, uses currentColor -->
+  <g id="lp"><path id="lpp" d="M0 0C-10-7-18-20-13-31C-10-38-5-35-2-40C0-37 2-41 4-38C8-36 12-37 13-31C18-20 10-7 0 0Z"/><use href="#lpp" transform="rotate(72)"/><use href="#lpp" transform="rotate(144)"/><use href="#lpp" transform="rotate(216)"/><use href="#lpp" transform="rotate(288)"/><circle r="4"/><path d="M0-7C-1-16 1-24 0-32M6.700-2.200C15-6 22-7 30-10M4.100 5.700C10 12 13 18 19 26M-4.100 5.700C-10 12-13 18-19 26M-6.700-2.200C-15-6-22-7-30-10" stroke-width=".7"/></g>
+  <g id="lf" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 200C68 160 74 130 68 100M70 170C50 156 38 140 32 116M70 150C92 138 104 120 110 96M32 116C22 100 22 84 26 70M110 96C118 80 116 66 112 54"/>
+    <path d="M70 185C54 182 44 172 42 158C58 160 68 170 70 185ZM70 185L46 162M70 176C86 172 96 162 98 148C82 150 72 162 70 176ZM70 176L94 152M50 136C38 138 28 134 22 124C34 122 44 126 50 136ZM50 136L26 126M92 128C104 128 114 122 118 112C106 112 96 118 92 128ZM92 128L114 114"/>
+    <use href="#lp" transform="translate(68,62) scale(1.15)"/><use href="#lp" transform="translate(26,50) scale(.6) rotate(20)"/><use href="#lp" transform="translate(112,36) scale(.55) rotate(-15)"/>
+    <path d="M18 96c-4-6-10-8-14-6M8 104c-2-4 0-10 6-12M122 78c4-6 10-6 14-4M128 86c4-2 6-8 2-12"/><circle cx="4" cy="89" r="2"/><circle cx="14" cy="91" r="2"/><circle cx="136" cy="73" r="2"/><circle cx="131" cy="73" r="2"/>
+  </g>
+  <!-- dove -->
+  <g id="dove" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 24C12 20 6 21 5 26C4 31 8 33 12 32C14 38 22 42 32 41C44 40 52 34 58 26C50 29 42 27 36 23"/>
+    <path d="M5 26L0 27.500L5 29M58 26L66 21M58 26L67 27M58 26L64 33"/>
+    <path d="M22 24C20 12 28 3 42 0C42 10 40 18 34 25M30 23C34 13 44 8 56 9C52 17 46 23 38 27"/>
+    <circle cx="9.500" cy="25.500" r=".9" fill="currentColor"/>
+  </g>
+  <g id="flo" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round"><path d="M30 12C22 2 8 4 8 12C8 18 16 18 16 13M30 12C38 22 52 20 52 12C52 6 44 6 44 11M30 12C24 16 12 20 2 14M30 12C36 8 48 4 58 10"/></g>
+  <g id="rings" fill="none" stroke="currentColor" stroke-width="1.200" stroke-linecap="round"><ellipse cx="70" cy="13" rx="8" ry="9" transform="rotate(-18 70 13)"/><ellipse cx="80" cy="13" rx="8" ry="9" transform="rotate(18 80 13)"/><path d="M58 13H6M92 13H144M50 13l-6-6M50 13l-6 6M38 13l-6-6M38 13l-6 6M26 13l-6-6M26 13l-6 6M14 13l-5-5M14 13l-5 5M100 13l6-6M100 13l6 6M112 13l6-6M112 13l6 6M124 13l6-6M124 13l6 6M136 13l5-5M136 13l5 5"/></g>
+  <!-- wax seal, centred on 0,0, r~50 -->
+  <g id="seal">
+    <path d="M0-49C14-52 31-45 39-33C50-23 52-6 47 8C45 25 35 39 20 45C6 52-13 51-27 43C-40 37-50 22-49 6C-52-10-45-29-33-39C-23-47-10-49 0-49Z" fill="url(#gGold)" filter="url(#bevel)"/>
+    <circle r="35" fill="url(#gGold2)"/><circle r="35" fill="none" stroke="#6b4f18" stroke-width="1.800" opacity=".55"/><circle cx=".8" cy=".8" r="35" fill="none" stroke="#fbf0c6" stroke-width="1" opacity=".6"/>
+    <ellipse cx="-18" cy="-27" rx="16" ry="5" fill="#fff" opacity=".28" transform="rotate(-32 -18 -27)"/>
+  </g>
+  <g id="heartarrow" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#f8ecc2" stroke-width="2.400" opacity=".7" transform="translate(1,1.200)"><path d="M0 14C-22-2-16-22 0-10C16-22 22-2 0 14Z"/><path d="M-24 16L24-16M24-16h-9M24-16v9M-24 16l2-8M-24 16l8-2"/></g><g fill="none" stroke="#6f531a" stroke-width="2.400"><path d="M0 14C-22-2-16-22 0-10C16-22 22-2 0 14Z" fill="#d2b467"/><path d="M-24 16L24-16M24-16h-9M24-16v9M-24 16l2-8M-24 16l8-2"/></g></g>
+  <g id="cam" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 14h9l3-5h12l3 5h9v24H6z"/><circle cx="24" cy="25" r="8"/></g>
+</defs>
+</svg>
+
+<!-- ======================= 1. ENVELOPE ======================= -->
+<section class="page" id="p-envelope">
+  <p class="script yr rv">You’re</p>
+  <p class="caps inv rv">Invited!</p>
+  <button class="env-btn rv" id="envBtn" aria-label="Open the envelope">
+    <svg class="sh" style="inset:0;width:100%;height:100%" viewBox="0 0 480 361">
+      <g filter="url(#grain)"><rect width="480" height="361" rx="5" fill="#cc8b9c"/><path d="M0 361L205 196Q240 172 275 196L480 361Z" fill="#d298a7"/></g>
+      <path d="M0 361L205 196Q240 172 275 196L480 361Z" fill="url(#gShade2)"/>
+      <clipPath id="ec0"><rect width="480" height="361" rx="5"/></clipPath>
+      <g clip-path="url(#ec0)"><path d="M-10 2L218 222Q240 240 262 222L490 2" fill="none" stroke="#4a1623" stroke-opacity=".55" stroke-width="14" filter="url(#soft)"/></g>
+      <g filter="url(#grain)"><path d="M0 4L218 214Q240 232 262 214L480 4Q478 0 474 0H6Q2 0 0 4Z" fill="#cd909f"/></g>
+      <path d="M0 4L218 214Q240 232 262 214L480 4Q478 0 474 0H6Q2 0 0 4Z" fill="url(#gShade)"/>
+      <path d="M0 4L218 214Q240 232 262 214L480 4" fill="none" stroke="#f3e1e5" stroke-opacity=".3" stroke-width="1.2"/>
+      <path d="M0 361L205 196M480 361L275 196" stroke="#894455" stroke-opacity=".3" stroke-width="1.5"/>
+      <g transform="translate(240,228) scale(.92)" class="shs"><use href="#seal"/><text y="9" text-anchor="middle" font-family="Marcellus,serif" font-size="25" fill="#7a5c1f" id="sealTxt">J &amp; T</text></g>
+    </svg>
+    <svg class="wc" style="left:-16%;top:-17%;width:50%" viewBox="0 0 240 240"><use href="#bouquet"/></svg>
+    <svg class="wc" style="right:-15%;bottom:-13%;width:52%" viewBox="0 0 240 240"><g transform="rotate(170 120 120)"><use href="#bouquet"/></g></svg>
+  </button>
+  <p class="caps tap rv">Tap envelope to open</p>
+</section>
+
+<!-- ======================= 2. MAIN INVITATION ======================= -->
+<section class="page" id="p-invitation">
+<div class="stage-wrap"><div class="stage">
+
+  <!-- satin ribbon: flat base colour, sheen runs along the length -->
+  <svg class="a" style="left:0;top:0;filter:drop-shadow(0 4px 5px rgba(40,50,70,.24))" width="1024" height="3416" fill="none">
+    <g stroke="#d0a0ac" stroke-width="30"><path d="M250 520C190 440 130 430 100 470"/><path d="M800 560C900 600 900 730 800 765C720 790 620 800 540 870"/><path d="M236 1180C226 1240 214 1290 222 1345"/><path d="M380 1620C440 1700 520 1740 560 1800C590 1850 540 1900 480 1940"/><path d="M450 2240C520 2290 560 2380 690 2420C770 2450 700 2520 560 2540C420 2560 250 2580 215 2650C195 2700 330 2770 420 2866C470 2915 650 2955 792 2928"/></g>
+    <g stroke="#efd8de" stroke-width="30" stroke-dasharray="70 150" opacity=".75" filter="url(#soft)"><path d="M250 520C190 440 130 430 100 470"/><path d="M800 560C900 600 900 730 800 765C720 790 620 800 540 870"/><path d="M236 1180C226 1240 214 1290 222 1345"/><path d="M380 1620C440 1700 520 1740 560 1800C590 1850 540 1900 480 1940"/><path d="M450 2240C520 2290 560 2380 690 2420C770 2450 700 2520 560 2540C420 2560 250 2580 215 2650C195 2700 330 2770 420 2866C470 2915 650 2955 792 2928"/></g>
+    <g stroke="#c996a2" stroke-width="26" stroke-dasharray="40 180" stroke-dashoffset="-110" opacity=".5" filter="url(#soft)"><path d="M250 520C190 440 130 430 100 470"/><path d="M800 560C900 600 900 730 800 765C720 790 620 800 540 870"/><path d="M236 1180C226 1240 214 1290 222 1345"/><path d="M380 1620C440 1700 520 1740 560 1800C590 1850 540 1900 480 1940"/><path d="M450 2240C520 2290 560 2380 690 2420C770 2450 700 2520 560 2540C420 2560 250 2580 215 2650C195 2700 330 2770 420 2866C470 2915 650 2955 792 2928"/></g>
+    <path d="M806 2906L776 2929L806 2950Z" fill="#fff"/>
+  </svg>
+
+  <!-- flowers behind envelope -->
+  <svg class="wc a rv" style="left:270px;top:52px" width="190" height="170" viewBox="0 0 190 170"><use href="#gyp" transform="translate(40,160) rotate(-12) scale(.9)"/><use href="#gyp" transform="translate(130,165) rotate(14) scale(.7)"/><g fill="url(#gLeaf)"><use href="#leaf" transform="translate(80,130) rotate(-60)"/><use href="#leaf" transform="translate(110,135) rotate(-110) scale(.8)"/></g><use href="#bf" transform="translate(48,52) scale(.75)"/><use href="#bf" transform="translate(142,48) scale(.55) rotate(25)"/><use href="#bf" transform="translate(100,96) scale(.62) rotate(-15)"/></svg>
+  <svg class="wc a rv" style="left:120px;top:250px" width="120" height="240" viewBox="-60 -130 120 240"><use href="#gyp" transform="rotate(-10) scale(1.5)"/><use href="#gyp" transform="translate(10,90) rotate(-160) scale(1.1)"/></svg>
+  <svg class="wc a rv" style="left:800px;top:380px" width="110" height="170" viewBox="-50 -130 110 170"><use href="#gyp" transform="rotate(35) scale(1.25)"/></svg>
+
+  <!-- envelope back + liner -->
+  <svg class="a sh" style="left:228px;top:41px" width="587" height="689" viewBox="0 0 587 689">
+    <path d="M0 294L272 14Q293-6 314 14L587 294V689H0Z" fill="#c98899" filter="url(#grain)"/>
+    <path d="M0 294L272 14Q293-6 314 14L587 294Z" fill="url(#gShade)"/><path d="M36 300L282 46Q293 36 304 46L551 300V600H36Z" fill="#ecebe5" filter="url(#grainc)"/><clipPath id="ecl"><path d="M36 300L282 46Q293 36 304 46L551 300V600H36Z"/></clipPath><g clip-path="url(#ecl)"><path d="M36 300L282 46Q293 36 304 46L551 300" fill="none" stroke="#5e2433" stroke-opacity=".4" stroke-width="12" filter="url(#soft)"/></g>
+    <g fill="none" stroke="#c0a5ac" stroke-width="1.2"><path d="M250 250C255 200 270 150 300 110M268 190C250 180 240 160 242 140C260 150 268 170 268 190ZM282 160C300 155 312 140 314 122C296 128 284 142 282 160ZM258 228C240 224 228 210 226 192C244 198 256 210 258 228Z"/><path d="M180 300C190 270 200 250 225 230M196 266C182 262 174 250 174 236C188 242 196 252 196 266Z"/></g>
+  </svg>
+
+  <!-- vinyl record -->
+  <button class="a record rv" id="record" style="left:249px;top:162px;width:290px;height:290px" aria-label="Play or pause the song">
+    <span class="spin"><span class="disc"></span>
+      <svg class="a" style="inset:0" viewBox="0 0 290 290"><path id="arc" d="M52 190A104 104 0 0 1 222 76" fill="none"/><text font-family="Marcellus,serif" font-size="23" fill="#f1efe9" letter-spacing="2.5"><textPath href="#arc" startOffset="3%">CLICK TO PLAY SONG</textPath></text></svg>
+    </span>
+    <span class="lab"><i></i></span>
+  </button>
+
+  <!-- polaroid 1 -->
+  <div class="a pol rv" style="left:508px;top:139px;width:275px;rotate:8deg"><div class="photo" data-src="photos/1.jpg" style="height:262px"><svg viewBox="0 0 48 48"><use href="#cam"/></svg>YOUR PHOTO</div></div>
+
+  <!-- envelope front pocket -->
+  <svg class="a" style="left:228px;top:41px;pointer-events:none" width="587" height="689" viewBox="0 0 587 689">
+    <g filter="url(#grain)"><path d="M0 294L293 506L587 294V689H0Z" fill="#cc8b9c"/></g>
+    <path d="M0 294L293 506L587 294V689H0Z" fill="url(#gShade)"/>
+    <clipPath id="ec"><path d="M0 294L293 506L587 294V689H0Z"/></clipPath>
+    <g clip-path="url(#ec)"><path d="M0 692L268 455Q293 433 318 455L587 692" fill="none" stroke="#4a1623" stroke-opacity=".55" stroke-width="14" filter="url(#soft)"/></g>
+    <g filter="url(#grain)"><path d="M0 689L268 452Q293 430 318 452L587 689Z" fill="#d399a8"/></g>
+    <path d="M0 689L268 452Q293 430 318 452L587 689Z" fill="url(#gShade2)"/>
+    <path d="M0 294L293 506L587 294" fill="none" stroke="#f3e1e5" stroke-opacity=".35" stroke-width="1.400"/>
+  </svg>
+
+  <!-- flowers in front of envelope -->
+  <svg class="wc a rv" style="left:38px;top:560px" width="170" height="260" viewBox="0 0 120 240"><use href="#gyp" transform="translate(40,120) rotate(-25) scale(.9)"/><use href="#bsprig"/></svg>
+  <svg class="wc a rv" style="left:590px;top:652px" width="230" height="150" viewBox="0 0 230 150"><use href="#gyp" transform="translate(40,120) rotate(-30) scale(.8)"/><g fill="url(#gLeaf)"><use href="#leaf" transform="translate(120,110) rotate(-160)"/><use href="#leaf" transform="translate(150,112) rotate(-20)"/></g><use href="#bf" transform="translate(130,92) scale(.8)"/><use href="#bf" transform="translate(190,105) scale(.6) rotate(30)"/><use href="#bf" transform="translate(82,120) scale(.45) rotate(-10)"/></svg>
+
+  <!-- ivory tag -->
+  <div class="a rv" style="left:143px;top:627px;width:359px;height:572px">
+    <svg class="a sh" style="inset:0" viewBox="0 0 359 572"><path d="M44 0H315L359 44V528L315 572H44L0 528V44Z" fill="#e8e9e8" filter="url(#grainc)"/><path d="M48 10H311L349 48V524L311 562H48L10 524V48Z" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/><path d="M179 -62C168-30 170 10 179 44M187-62C192-30 190 10 183 44" fill="none" stroke="#f1f1ee" stroke-width="7" stroke-linecap="round"/><circle cx="179" cy="45" r="15" fill="none" stroke="url(#gGold)" stroke-width="7" filter="url(#bevel)"/><circle cx="179" cy="45" r="9" fill="#fff"/></svg>
+    <p class="a c caps" style="left:0;right:0;top:92px;font-size:24px;line-height:37px;letter-spacing:.13em">Join us for<br>the wedding of</p>
+    <p class="a c script" style="left:0;right:0;top:176px;font-size:66px;line-height:1" data-t="a">Jennifer</p>
+    <p class="a c script" style="left:0;right:0;top:252px;font-size:104px;line-height:1">&amp;</p>
+    <p class="a c script" style="left:0;right:0;top:372px;font-size:66px;line-height:1" data-t="b">Theodore</p>
+    <svg class="a" style="left:150px;top:486px;color:#666" width="60" height="24" viewBox="0 0 60 24"><use href="#flo"/></svg>
+  </div>
+
+  <!-- satin bow -->
+  <svg class="a rv" style="left:48px;top:850px" width="190" height="300" viewBox="0 0 190 300">
+    <g filter="url(#wc2)"><path d="M90 58C74 118 58 196 66 290C74 280 80 272 88 264C94 272 100 278 108 284C98 200 98 124 106 60Z" fill="url(#gWashD)"/><path d="M96 80C90 140 88 200 92 256" stroke="#fff" stroke-width="5" opacity=".3" fill="none" stroke-linecap="round"/></g>
+    <g filter="url(#wc2)"><path d="M94 56C66 104 36 158 14 220C24 216 34 213 44 210C46 220 48 228 52 238C66 172 90 112 106 60Z" fill="url(#gWash)"/><path d="M40 196C54 150 74 108 94 72" stroke="#b9697f" stroke-width="3" opacity=".3" fill="none" stroke-linecap="round"/></g>
+    <g filter="url(#wc2)"><path d="M96 50C74 10 26 0 8 18C-8 38 6 72 36 78C64 82 86 68 96 50Z" fill="url(#gWash)"/><path d="M92 50C72 42 46 44 26 56C42 68 70 64 92 50Z" fill="#b9697f" opacity=".5"/><path d="M18 27C30 14 52 13 72 28C54 23 34 25 18 27Z" fill="#fff" opacity=".5"/></g>
+    <g filter="url(#wc2)" transform="translate(196,0) scale(-1,1)"><path d="M96 50C74 10 26 0 8 18C-8 38 6 72 36 78C64 82 86 68 96 50Z" fill="url(#gWash)"/><path d="M92 50C72 42 46 44 26 56C42 68 70 64 92 50Z" fill="#b9697f" opacity=".5"/><path d="M18 27C30 14 52 13 72 28C54 23 34 25 18 27Z" fill="#fff" opacity=".5"/></g>
+    <g filter="url(#wc2)"><path d="M84 36C92 31 104 31 112 36C117 46 117 56 112 66C104 71 92 71 84 66C79 56 79 46 84 36Z" fill="url(#gWashD)"/><path d="M92 37C90 46 90 56 92 67M104 37C106 46 106 56 104 67" stroke="#94485f" stroke-width="1.200" fill="none" opacity=".45"/></g>
+  </svg>
+
+  <!-- bouquet above the date card -->
+  <svg class="wc a rv" style="left:572px;top:712px" width="230" height="230" viewBox="0 0 240 240"><use href="#bouquet"/></svg>
+
+  <!-- date card -->
+  <div class="a rv" style="left:535px;top:866px;width:371px;height:493px">
+    <svg class="a sh" style="inset:0" viewBox="0 0 371 493"><rect x="6" y="6" width="359" height="481" fill="#f4f0e6" filter="url(#torn)"/></svg>
+    <svg class="a" style="right:-4px;top:2px;color:#dcb4be;rotate:22deg" width="130" height="180" viewBox="0 0 140 205"><use href="#lf"/></svg>
+    <p class="a c" style="left:0;width:300px;top:14px;font:112px/1 Bellefair,serif;color:var(--brown)" data-t="day">29</p>
+    <p class="a c script" style="left:0;right:0;top:140px;font-size:68px;line-height:1;color:var(--brown)" data-t="month">September</p>
+    <p class="a c" style="left:0;right:0;top:214px;font:66px/1 Bellefair,serif;letter-spacing:.06em;color:var(--brown)" data-t="year">2027</p>
+    <svg class="a" style="left:110px;top:304px;color:#9d6775" width="150" height="26" viewBox="0 0 150 26"><path d="M0 13H62M88 13H150M75 5l8 8-8 8-8-8z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+    <p class="a c caps" style="left:0;right:0;top:346px;font-size:21px;line-height:35px;letter-spacing:.16em;color:var(--brown)" data-t="venue">Cindersap Estate,<br>Pelican Town,<br>Oklahoma</p>
+  </div>
+  <!-- binder clip -->
+  <svg class="a shs" style="left:806px;top:806px;rotate:14deg" width="80" height="104" viewBox="0 0 80 104"><path d="M22 60C10 30 18 6 38 6C58 6 68 30 58 60" fill="none" stroke="#b8975a" stroke-width="5"/><path d="M6 56H74L66 100H14Z" fill="url(#gGold)" filter="url(#bevel)"/><path d="M6 56H74" stroke="#f3e3ae" stroke-width="3"/></svg>
+  <svg class="wc a rv" style="left:890px;top:900px" width="110" height="170" viewBox="-50 -130 110 170"><use href="#gyp" transform="rotate(20) scale(1.1)"/></svg>
+
+  <!-- polaroid 2 -->
+  <div class="a pol rv" style="left:100px;top:1276px;width:455px;rotate:-5deg"><div class="photo" data-src="photos/2.jpg" style="height:300px"><svg viewBox="0 0 48 48"><use href="#cam"/></svg>YOUR PHOTO</div></div>
+
+  <!-- tassel -->
+  <svg class="a" style="left:436px;top:1158px;rotate:-32deg" width="120" height="230" viewBox="0 0 120 230"><path d="M60 2C58 10 62 18 60 28" stroke="#c9879a" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <g filter="url(#wc2)"><path d="M41 52H79L104 214L96 224L88 214L80 227L72 215L64 229L56 215L48 227L40 214L32 224L24 214L16 222Z" fill="url(#gWash)"/><path d="M47 60L28 214M53 60L42 218M59 60L57 220M65 60L71 219M71 60L86 216M76 60L98 212" stroke="#b9697f" stroke-width="1.800" opacity=".38" fill="none" stroke-linecap="round"/><path d="M50 62L36 210M68 62L78 212" stroke="#fff" stroke-width="3" opacity=".4" fill="none" stroke-linecap="round"/></g>
+    <g filter="url(#wc2)"><ellipse cx="60" cy="40" rx="21" ry="18" fill="url(#gWashD)"/><ellipse cx="53" cy="33" rx="8" ry="5" fill="#fff" opacity=".4"/></g>
+    <g filter="url(#wc2)"><rect x="36" y="48" width="48" height="11" rx="5" fill="#b9697f"/></g></svg>
+
+  <!-- bouquet above plaque -->
+  <svg class="wc a rv" style="left:668px;top:1372px" width="240" height="240" viewBox="0 0 240 240"><g transform="rotate(-25 120 120)"><use href="#bouquet"/></g></svg>
+
+  <!-- THE DETAILS plaque -->
+  <a class="a hit rv" href="#details" style="left:572px;top:1509px;width:362px;height:480px;color:#fff" aria-label="The details, click here">
+    <svg class="a sh" style="inset:0" viewBox="0 0 362 480"><path id="plq" d="M181 0C215 30 260 22 290 22C290 50 315 62 340 62C330 100 362 120 352 160C345 200 345 280 352 320C362 360 330 380 340 418C315 418 290 430 290 458C260 458 215 450 181 480C147 450 102 458 72 458C72 430 47 418 22 418C32 380 0 360 10 320C17 280 17 200 10 160C0 120 32 100 22 62C47 62 72 50 72 22C102 22 147 30 181 0Z" fill="#d2a4b0"/><use href="#plq" fill="#d090a0" filter="url(#grain)" transform="translate(181,240) scale(.95) translate(-181,-240)"/></svg>
+    <p class="a c caps" style="left:0;right:0;top:100px;font-size:46px;letter-spacing:.06em">The</p>
+    <p class="a c script" style="left:0;right:0;top:168px;font-size:88px;line-height:1">Details</p>
+    <p class="a c caps" style="left:0;right:0;top:290px;font-size:24px;letter-spacing:.06em">Click here</p>
+    <svg class="a" style="left:151px;top:350px" width="60" height="24" viewBox="0 0 60 24"><use href="#flo"/></svg>
+  </a>
+  <svg class="a rv sh" style="left:468px;top:1597px" width="144" height="144" viewBox="-56 -56 112 112"><use href="#seal"/><use href="#heartarrow"/></svg>
+
+  <!-- flowers left of monogram -->
+  <svg class="wc a rv" style="left:76px;top:1640px" width="200" height="340" viewBox="0 0 130 240"><use href="#bsprig"/><use href="#carn" transform="translate(74,150) scale(.62)"/><use href="#gyp" transform="translate(80,90) rotate(40) scale(.6)"/></svg>
+
+  <!-- oval monogram -->
+  <div class="a rv" style="left:170px;top:1701px;width:320px;height:524px">
+    <svg class="a sh" style="inset:0" viewBox="0 0 320 524"><ellipse cx="160" cy="262" rx="158" ry="260" fill="#f4f0e7" filter="url(#grainc)"/><ellipse cx="160" cy="262" rx="146" ry="248" fill="none" stroke="#d69eac" stroke-width="4"/><ellipse cx="160" cy="262" rx="138" ry="240" fill="none" stroke="#d69eac" stroke-width="1"/></svg>
+    <svg class="a" style="left:150px;top:300px;color:#ca8b9b" width="150" height="210" viewBox="0 0 140 205"><use href="#lf"/></svg>
+    <svg class="a" style="left:112px;top:190px" width="100" height="150"><path d="M90 6L10 144" stroke="#ddaeba" stroke-width="1.5"/></svg>
+    <p class="a" style="left:86px;top:66px;margin:0;font:168px/1 Bellefair,serif;color:var(--brown)" data-t="ia">J</p>
+    <p class="a" style="left:158px;top:236px;margin:0;font:168px/1 Bellefair,serif;color:var(--brown)" data-t="ib">T</p>
+    <svg class="a shs" style="left:136px;top:-14px" width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="url(#gGold)" filter="url(#bevel)"/><circle cx="26" cy="26" r="13" fill="none" stroke="#8a6b2c" stroke-width="2" opacity=".6"/></svg>
+  </div>
+
+  <!-- polaroid 3 -->
+  <div class="a pol rv" style="left:570px;top:1996px;width:326px;rotate:4deg"><div class="photo" data-src="photos/3.jpg" style="height:380px"><svg viewBox="0 0 48 48"><use href="#cam"/></svg>YOUR PHOTO</div><i class="a" style="left:-18px;top:-12px;width:96px;height:34px;background:#d8cbb2;opacity:.85;rotate:-14deg"></i></div>
+  <svg class="wc a rv" style="left:880px;top:2060px" width="110" height="210" viewBox="0 0 120 240"><use href="#bsprig"/></svg>
+  <svg class="a rv" style="left:120px;top:2110px;color:#d098a6;rotate:-20deg" width="100" height="140" viewBox="0 0 140 205"><use href="#lf"/></svg>
+
+  <!-- polaroid 4 -->
+  <svg class="wc a rv" style="left:60px;top:2180px" width="110" height="170" viewBox="-50 -130 110 170"><use href="#gyp" transform="rotate(-25) scale(1.1)"/></svg>
+  <div class="a pol rv" style="left:109px;top:2186px;width:384px;rotate:-6deg"><div class="photo" data-src="photos/4.jpg" style="height:310px"><svg viewBox="0 0 48 48"><use href="#cam"/></svg>YOUR PHOTO</div></div>
+  <svg class="wc a rv" style="left:56px;top:2420px" width="120" height="120" viewBox="-60 -60 120 120"><g fill="url(#gLeaf)"><use href="#leaf" transform="rotate(30)"/><use href="#leaf" transform="rotate(150) scale(.8)"/></g><use href="#bf" transform="scale(.8) rotate(10)"/><use href="#bf" transform="translate(-30,22) scale(.5)"/></svg>
+
+  <!-- flowers right of RSVP -->
+  <svg class="wc a rv" style="left:790px;top:2400px" width="220" height="250" viewBox="0 0 220 250"><use href="#gyp" transform="translate(110,190) rotate(40) scale(1.1)"/><use href="#gyp" transform="translate(80,200) rotate(-15) scale(.9)"/><use href="#bf" transform="translate(96,70) scale(.8)"/><use href="#bf" transform="translate(150,110) scale(.62) rotate(30)"/><use href="#bf" transform="translate(104,140) scale(.5) rotate(-12)"/></svg>
+
+  <!-- RSVP card -->
+  <a class="a hit rv" href="#rsvp" style="left:550px;top:2550px;width:327px;height:244px;color:#fff" aria-label="Kindly RSVP, click here">
+    <svg class="a sh" style="inset:0" viewBox="0 0 327 244"><rect width="327" height="244" rx="3" fill="#cd8d9d" filter="url(#grain)"/><path d="M0 2L150 120Q163 130 177 120L327 2" fill="none" stroke="#94475a" stroke-opacity=".28" stroke-width="2"/>
+      <g transform="translate(258,18)"><rect width="50" height="60" fill="#e8dfc4"/><rect x="4" y="4" width="42" height="52" fill="#8d7c4c"/><path d="M4 44L18 26L28 38L36 30L46 44V56H4Z" fill="#5f5a3a"/><circle cx="34" cy="18" r="5" fill="#e8dfc4"/><rect width="50" height="60" fill="none" stroke="#e8dfc4" stroke-width="3" stroke-dasharray="2 3"/></g></svg>
+    <svg class="a" style="left:10px;top:-22px;rotate:-28deg" width="34" height="74" viewBox="0 0 34 74"><path d="M26 22V56A10 10 0 0 1 6 56V16A7 7 0 0 1 20 16V52A3.500 3.500 0 0 1 13 52V24" fill="none" stroke="#a9744f" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <p class="a c caps" style="left:0;right:60px;top:34px;font-size:26px;letter-spacing:.06em">Kindly</p>
+    <p class="a c script" style="left:0;right:40px;top:76px;font-size:86px;line-height:1">Rsvp</p>
+    <p class="a c caps" style="left:0;right:50px;top:176px;font-size:22px;letter-spacing:.06em">Click here</p>
+  </a>
+
+  <!-- Our Story torn paper -->
+  <svg class="a rv" style="left:92px;top:2590px;color:#d098a6" width="80" height="120" viewBox="0 0 140 205"><use href="#lf"/></svg>
+  <a class="a hit rv" href="#story" style="left:74px;top:2695px;width:512px;height:167px;color:var(--brown)" aria-label="Our story, click here">
+    <svg class="a sh" style="inset:0" viewBox="0 0 512 167"><rect x="6" y="6" width="500" height="155" fill="#f3efe4" filter="url(#torn)"/></svg>
+    <p class="a c script" style="left:0;right:0;top:22px;font-size:80px;line-height:1">Our Story</p>
+    <p class="a c caps" style="left:0;right:0;top:108px;font-size:24px;letter-spacing:.06em">Click here</p>
+  </a>
+
+  <!-- countdown -->
+  <svg class="wc a rv" style="left:44px;top:2978px" width="210" height="210" viewBox="0 0 240 240"><use href="#bouquet"/></svg>
+  <svg class="wc a rv" style="left:770px;top:3130px" width="210" height="210" viewBox="0 0 240 240"><g transform="rotate(165 120 120)"><use href="#bouquet"/></g></svg>
+  <p class="a c rv" style="left:0;right:0;top:2994px;font-size:25px;line-height:39px;letter-spacing:.03em">Join Us as We Count Down<br>to Forever</p>
+  <div class="a cd rv" style="left:212px;top:3126px;width:600px" id="cd" aria-live="off">
+    <div><b data-u="d">0</b><span>DAYS</span></div><i>:</i><div><b data-u="h">00</b><span>HOURS</span></div><i>:</i><div><b data-u="m">00</b><span>MINUTES</span></div><i>:</i><div><b data-u="s">00</b><span>SECONDS</span></div>
+  </div>
+  <p class="a c rv" style="left:0;right:0;top:3306px;font-size:25px;line-height:39px;letter-spacing:.03em">Thank You for Being Part of Our<br>Special Day</p>
+</div></div>
+
+<footer class="foot" style="min-height:314px">
+  <svg class="dove l" viewBox="-8 0 72 52"><use href="#dove"/></svg><svg class="dove r" viewBox="-8 0 72 52"><use href="#dove"/></svg>
+  <svg class="lf l" viewBox="0 0 140 205"><use href="#lf"/></svg><svg class="lf r" viewBox="0 0 140 205"><use href="#lf"/></svg>
+  <p class="caps">With love,</p>
+  <p class="script names" data-t="ab">Jennifer &amp; Theodore</p>
+  <svg style="margin:14px auto 0" width="150" height="26" viewBox="0 0 150 26"><path d="M0 13H62M88 13H150M75 5l8 8-8 8-8-8z" fill="none" stroke="#fff" stroke-width="1.3"/></svg>
+  <a class="caps back" href="#envelope">&lt; Back to envelope</a>
+  <svg class="fseal" viewBox="0 0 300 60"><path d="M10 22C50 10 90 12 122 20L118 44C86 36 50 36 14 46Z M290 22C250 10 210 12 178 20L182 44C214 36 250 36 286 46Z" fill="#d5afb9"/><g transform="translate(150,30) scale(.38)"><use href="#seal"/><use href="#heartarrow"/></g></svg>
+</footer>
+</section>
+
+<!-- ======================= 3. DETAILS ======================= -->
+<section class="page" id="p-details">
+  <header class="banner">
+    <svg class="wc bq l" viewBox="0 0 240 240"><use href="#bouquet"/></svg><svg class="wc bq r" viewBox="0 0 240 240"><use href="#bouquet"/></svg>
+    <p class="caps rv">Our wedding</p><h1 class="script rv">Details</h1>
+    <svg class="wash" viewBox="0 0 1000 120" preserveAspectRatio="none"><g filter="url(#wcf)"><path d="M-20 78C40 50 90 86 150 66C210 44 260 80 330 58C400 40 450 84 520 62C600 36 660 78 730 56C810 34 880 76 1020 52V140H-20Z" fill="#e9d0d6" opacity=".9"/><path d="M-20 96C60 74 120 104 200 86C290 66 350 106 440 88C520 70 600 108 690 86C780 66 860 100 1020 84V140H-20Z" fill="#cf94a3" opacity=".8"/><path d="M-20 112C80 98 180 122 280 106C400 90 480 124 600 108C720 94 820 120 1020 104V140H-20Z" fill="#c27286" opacity=".7"/><path d="M110 122C190 110 260 128 340 118M540 124C630 112 720 128 810 116" stroke="#7d3245" stroke-width="10" opacity=".4" fill="none"/></g><g fill="#fff" opacity=".9"><circle cx="90" cy="96" r="2"/><circle cx="220" cy="104" r="1.5"/><circle cx="330" cy="92" r="2.2"/><circle cx="470" cy="106" r="1.6"/><circle cx="610" cy="96" r="2"/><circle cx="760" cy="102" r="1.5"/><circle cx="880" cy="94" r="2.2"/><circle cx="540" cy="84" r="1.3"/></g></svg>
+  </header>
+  <div class="col">
+    <p class="rv">We can’t wait to celebrate with you. Everything you need to know about the day is below.</p>
+    <h2 class="rv">Date &amp; Venue</h2>
+    <svg class="ico rv" viewBox="0 0 150 96" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 74C24 60 44 54 62 58C80 44 108 42 144 58M10 84C40 76 70 78 96 84C112 80 128 80 142 84M24 92C50 87 80 88 104 92"/><path d="M58 58V42H86V58M54 43L72 32L90 43M86 48H98V58M84 48L92 44L100 48M64 58V51H69V58M75 47H81V52H75Z"/><path d="M108 60C104 50 105 36 108 26C111 36 112 50 108 60ZM118 60C115 53 116 44 118 38C120 44 121 53 118 60ZM32 66V58M32 58C24 58 22 50 28 47C28 41 38 41 38 47C44 50 40 58 32 58Z"/></svg>
+    <h3 class="rv">Date</h3><p class="rv" data-t="longdate">Saturday, September 29, 2027</p>
+    <h3 class="rv">Ceremony</h3><p class="rv">3:00 PM · Cindersap Estate Garden,<br>Pelican Town, Oklahoma</p>
+    <h3 class="rv">Reception</h3><p class="rv">5:00 PM · Cindersap Estate Ballroom,<br>Pelican Town, Oklahoma</p>
+
+    <svg class="div" viewBox="0 0 150 26"><use href="#rings"/></svg>
+    <h2 class="rv">The Timeline</h2>
+    <p class="rv">How the day will unfold, from the first hello to the last dance.</p>
+    <div class="tl">
+      <div class="rv"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="36" height="32" rx="6"/><path d="M22 20h20M24 27h16M27 34h10M24 42L18 60M40 42L46 60M32 42V52M26 10c2-5 10-5 12 0"/></svg><b>4:00 PM</b>Guest Arrival</div>
+      <div class="rv"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="40" r="14"/><circle cx="42" cy="40" r="14"/><path d="M18 22l6-6 6 6-6 6zM20 20h8"/></svg><b>4:30 PM</b>Ceremony</div>
+      <div class="rv"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8h24c2 16-2 26-12 28C22 34 18 24 20 8ZM21 20h22M32 36v18M22 56h20"/><path d="M32 44c-8-6-12 2-6 4 4 1 6-2 6-4 0 2 2 5 6 4 6-2 2-10-6-4"/></svg><b>5:00 PM</b>Cocktail Hour</div>
+      <div class="rv"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="24" rx="24" ry="6"/><path d="M8 24V42C9 49 11 54 14 58C20 54 26 60 32 58C38 60 44 54 50 58C53 54 55 49 56 42V24M20 30V54M32 30V57M44 30V54"/><path d="M32 22V9M29.500 9h5M27 22h10M32 9C30 6 31 4 32 2C33 4 34 6 32 9M19 22V15M16 15C16 11 22 11 22 15ZM45 22v-5M42 17h6"/></svg><b>6:30 PM</b>Dinner &amp; Toast</div>
+      <div class="rv"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="12" width="16" height="10" rx="2"/><rect x="18" y="22" width="28" height="13" rx="2"/><rect x="12" y="35" width="40" height="15" rx="2"/><path d="M8 50h48M32 50v8M22 58h20M18 28c3 4 6 4 9 0 3 4 7 4 10 0 3 4 6 4 9 0M12 42c4 4 7 4 10 0 4 4 7 4 10 0 4 4 7 4 10 0 4 4 7 4 10 0M32 12V7"/></svg><b>7:45 PM</b>Cake Cutting</div>
+      <div class="rv"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="25" cy="11" r="4.500"/><circle cx="40" cy="10" r="4.500"/><path d="M25 16C20 20 20 28 23 34C18 44 14 52 11 60H37C35 50 31 42 27 34C29 28 29 20 25 16Z"/><path d="M40 15C45 18 47 26 46 34L48 60H42L41 42M36 60L38 44"/><path d="M28 22C32 25 36 24 39 21M45 23C41 30 34 31 28 28M21 30C18 33 16 36 18 40"/></svg><b>8:00 PM</b>First Dance</div>
+      <div class="rv"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="36" r="20"/><path d="M32 4v12M12 36h40M15 26h34M15 46h34M32 16v40M22 19c-5 10-5 24 0 34M42 19c5 10 5 24 0 34M8 14l2 4 4 2-4 2-2 4-2-4-4-2 4-2zM56 50l1.500 3 3 1.500-3 1.500-1.500 3-1.500-3-3-1.500 3-1.500z"/></svg><b>8:15 PM</b>Party</div>
+      <div class="rv"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 42V32c6-2 10-4 14-12h20c6 2 10 6 12 10l10 4v8h-6M22 42h18M10 42H4M18 20v12h30M30 20v12"/><circle cx="16" cy="44" r="6"/><circle cx="48" cy="44" r="6"/><path d="M40 10c-3-4-8 0-4 4l4 3 4-3c4-4-1-8-4-4"/></svg><b>11:00 PM</b>Grand Exit</div>
+    </div>
+
+    <svg class="div" viewBox="0 0 150 26"><use href="#rings"/></svg>
+    <h2 class="rv">Accommodations</h2>
+    <svg class="ico rv" viewBox="0 0 150 96" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 88V46L75 22L110 46V88M34 50L75 18L116 50M30 88h90M68 88V68h14v20M48 56h12v12H48zM90 56h12v12H90zM88 26V14h8v18"/><path d="M118 88c-6-8-2-16 4-16-2-8 8-12 10-4 6 0 6 10 0 12 2 4 0 8-4 8M22 88c-4-6 0-12 6-10 2-6 10-2 8 4"/></svg>
+    <p class="rv">To make your stay easy, we’ve set aside rooms at two hotels near the venue.</p>
+    <h3 class="rv">The Stardrop Inn</h3>
+    <p class="rv">123 Valley Road, Pelican Town, Oklahoma<br>Phone: +1 (555) 123-4567</p>
+    <p class="rv">Rooms are held at a group rate. Mention the <b data-t="ab">Jennifer &amp; Theodore</b> wedding when you call, or book through the link below. Please reserve by November 18.</p>
+    <a class="btn rv" href="#details" data-link="hotel1">Book your room</a>
+    <h3 class="rv" style="margin-top:60px">Pelican Town Manor</h3>
+    <p class="rv">456 Mountain View St, Pelican Town, Oklahoma<br>Phone: +1 (555) 765-4321</p>
+    <p class="rv">A second block is available here. Enter group code CODE123 when booking online, and reserve before November 18 for our rate.</p>
+    <a class="btn rv" href="#details" data-link="hotel2">Book your room</a>
+
+    <svg class="div" viewBox="0 0 150 26"><use href="#rings"/></svg>
+    <h2 class="rv">Transportation &amp; Parking</h2>
+    <svg class="ico rv" viewBox="0 0 150 96" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 76V62c4-2 8-4 12-14 6-6 30-6 38 0 6 6 10 10 22 12 6 2 8 6 8 16h-8M44 76h32M28 76h-8M40 46v16h36M56 44v18"/><circle cx="36" cy="78" r="8"/><circle cx="84" cy="78" r="8"/><path d="M114 88V34M104 14h20v20h-20zM110 30V18h5a3.500 3.500 0 0 1 0 7h-5M10 90h130"/></svg>
+    <h3 class="rv">Shuttle Service</h3><p class="rv">A free shuttle leaves The Stardrop Inn at 3:30 PM. Return trips run every hour from 9:30 PM to 11:15 PM.</p>
+    <h3 class="rv">Venue Parking</h3><p class="rv">Free valet parking is at the main entrance. Cars may stay overnight if collected by 10:00 AM the next morning.</p>
+
+    <svg class="div" viewBox="0 0 150 26"><use href="#rings"/></svg>
+    <h2 class="rv">Day-Of Contacts</h2>
+    <svg class="ico rv" viewBox="0 0 150 96" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 86L50 50H100L110 86ZM36 86h78"/><circle cx="75" cy="68" r="12"/><circle cx="75" cy="68" r="4"/><path d="M34 40c0-22 82-22 82 0v8H98v-8c-10-6-36-6-46 0v8H34ZM60 50V40M90 50V40"/></svg>
+    <p class="rv">On the wedding day we’ll be a little busy, so please send any urgent questions to our wedding party.</p>
+    <p class="rv"><b style="font-weight:400;color:#333">Sarah Jenkins (Maid of Honor)</b><br>+1 (555) 103-4567</p>
+    <p class="rv"><b style="font-weight:400;color:#333">Michael Stone (Best Man)</b><br>+1 (555) 987-6543</p>
+
+    <svg class="div" viewBox="0 0 150 26"><use href="#rings"/></svg>
+    <h2 class="rv">Dress Code</h2>
+    <svg class="ico rv" viewBox="0 0 150 96" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 20L28 30V86H70V30L58 20L49 34ZM49 34V86M40 20L44 44L49 34L54 44L58 20M34 60h8M56 60h8"/><path d="M92 14c0-6 10-6 10 0M88 22L97 16L106 22L104 46L122 88H72L90 46ZM90 46h14M88 22c4 6 14 6 18 0"/></svg>
+    <p class="rv">Cocktail or semi-formal attire, please. If you’d like to match the mood of the evening, pick up a shade from the palette below.</p>
+    <div class="pal rv"><i style="background:#efe9df"></i><i style="background:#ceb3ba"></i><i style="background:#a87884"></i><i style="background:#7a5f49"></i><i style="background:#000"></i></div>
+
+    <svg class="div" viewBox="0 0 150 26"><use href="#rings"/></svg>
+    <h2 class="rv">Registry</h2>
+    <svg class="ico rv" viewBox="0 0 150 96" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M46 44h58v46H46zM40 30h70v14H40zM75 30v60M66 30v60M84 30v60"/><path d="M75 30C60 30 50 22 54 14S72 12 75 30C78 12 92 6 96 14S90 30 75 30"/></svg>
+    <p class="rv">Having you with us is the gift. If you’d still like to give something, we’ve put together a small registry for our first home.</p>
+    <a class="btn rv" href="#details" data-link="registry">Shop our registry</a>
+
+    <svg class="div" viewBox="0 0 150 26"><use href="#rings"/></svg>
+    <h2 class="rv">Frequently Asked Questions</h2>
+    <svg class="ico rv" viewBox="0 0 150 96" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M75 10c26 0 44 14 44 32S101 74 75 74c-6 0-12-1-17-3L38 86l6-22C36 58 31 50 31 42 31 24 49 10 75 10Z"/><path d="M66 34c0-12 20-12 20 0 0 8-10 8-10 18M76 60v2"/></svg>
+    <div class="faq">
+      <h3 class="rv">Are children welcome?</h3><p class="rv">We adore your little ones, but this will be an adults-only evening. We hope it makes for a good night out.</p>
+      <h3 class="rv">Can I bring a plus one?</h3><p class="rv">Space is limited, so we can only seat the guests named on each invitation. Thank you for understanding.</p>
+      <h3 class="rv">Can I take pictures during the ceremony?</h3><p class="rv">The ceremony is unplugged, so please keep phones and cameras away until the reception. After that, take as many as you like.</p>
+      <h3 class="rv">When is the RSVP deadline?</h3><p class="rv">Please reply by October 18, 2027. If we haven’t heard from you by then, we’ll count you as unable to come.</p>
+      <a class="btn rv" href="#rsvp">RSVP now</a>
+    </div>
+    <svg class="div" viewBox="0 0 150 26" style="margin-bottom:0"><use href="#rings"/></svg>
+  </div>
+  <footer class="foot sub"></footer>
+</section>
+
+<!-- ======================= 4. OUR STORY ======================= -->
+<section class="page" id="p-story">
+  <header class="banner">
+    <svg class="wc bq l" viewBox="0 0 240 240"><use href="#bouquet"/></svg><svg class="wc bq r" viewBox="0 0 240 240"><use href="#bouquet"/></svg>
+    <p class="caps rv">Our love</p><h1 class="script rv">Story</h1>
+    <svg class="wash" viewBox="0 0 1000 120" preserveAspectRatio="none"><g filter="url(#wcf)"><path d="M-20 78C40 50 90 86 150 66C210 44 260 80 330 58C400 40 450 84 520 62C600 36 660 78 730 56C810 34 880 76 1020 52V140H-20Z" fill="#e9d0d6" opacity=".9"/><path d="M-20 96C60 74 120 104 200 86C290 66 350 106 440 88C520 70 600 108 690 86C780 66 860 100 1020 84V140H-20Z" fill="#cf94a3" opacity=".8"/><path d="M-20 112C80 98 180 122 280 106C400 90 480 124 600 108C720 94 820 120 1020 104V140H-20Z" fill="#c27286" opacity=".7"/><path d="M110 122C190 110 260 128 340 118M540 124C630 112 720 128 810 116" stroke="#7d3245" stroke-width="10" opacity=".4" fill="none"/></g></svg>
+  </header>
+  <div class="col">
+    <p class="script quote rv">“From one rainy Tuesday to always”</p>
+    <h2 class="rv" style="margin-top:44px">How it Started</h2>
+    <div class="pol st rv" style="rotate:3deg"><div class="photo" data-src="photos/5.jpg"><svg viewBox="0 0 48 48"><use href="#cam"/></svg>YOUR PHOTO</div></div>
+    <p class="rv">It was pouring that afternoon, and we both ducked into the same packed café. The only free chair in the place happened to be at the other’s table.</p>
+    <p class="rv">“Mind if I sit here?” became three hours of talking. By the time the rain stopped, neither of us wanted to leave.</p>
+    <div class="rule"></div>
+    <h2 class="rv">Growing Together</h2>
+    <div class="pol st rv" style="rotate:-4deg"><div class="photo" data-src="photos/6.jpg"><svg viewBox="0 0 48 48"><use href="#cam"/></svg>YOUR PHOTO</div></div>
+    <p class="rv">Five years on, our life is made of slow Sunday mornings, unplanned road trips and a great deal of laughing.</p>
+    <p class="rv">We’ve wandered old streets in cities new to us and burned more than one dinner in our first apartment. All of it led here.</p>
+    <div class="rule"></div>
+    <h2 class="rv">The Easiest “Yes”</h2>
+    <div class="pol st rv" style="rotate:4deg"><div class="photo" data-src="photos/7.jpg"><svg viewBox="0 0 48 48"><use href="#cam"/></svg>YOUR PHOTO</div></div>
+    <p class="rv">At sunset, under a row of old oak trees, <span data-t="b">Theodore</span> got down on one knee and asked.</p>
+    <p class="rv">The ring was lovely, but the answer was about everything after it: every evening still to come, and the two of us in it.</p>
+    <div class="rule"></div>
+    <p class="script quote rv">“Whatever the place, whatever the year, I would look for you.”</p>
+    <svg class="div" viewBox="0 0 150 26" style="margin-top:30px"><use href="#rings"/></svg>
+    <p class="rv">Thank you for being here as we begin the next chapter.</p>
+  </div>
+  <footer class="foot sub"></footer>
+</section>
+
+<!-- ======================= 5. RSVP ======================= -->
+<section class="page" id="p-rsvp">
+  <header class="banner">
+    <svg class="wc bq l" viewBox="0 0 240 240"><use href="#bouquet"/></svg><svg class="wc bq r" viewBox="0 0 240 240"><use href="#bouquet"/></svg>
+    <p class="caps rv">Wedding</p><h1 class="script rv">Rsvp</h1>
+    <svg class="wash" viewBox="0 0 1000 120" preserveAspectRatio="none"><g filter="url(#wcf)"><path d="M-20 78C40 50 90 86 150 66C210 44 260 80 330 58C400 40 450 84 520 62C600 36 660 78 730 56C810 34 880 76 1020 52V140H-20Z" fill="#e9d0d6" opacity=".9"/><path d="M-20 96C60 74 120 104 200 86C290 66 350 106 440 88C520 70 600 108 690 86C780 66 860 100 1020 84V140H-20Z" fill="#cf94a3" opacity=".8"/><path d="M-20 112C80 98 180 122 280 106C400 90 480 124 600 108C720 94 820 120 1020 104V140H-20Z" fill="#c27286" opacity=".7"/><path d="M110 122C190 110 260 128 340 118M540 124C630 112 720 128 810 116" stroke="#7d3245" stroke-width="10" opacity=".4" fill="none"/></g></svg>
+  </header>
+  <div class="col" id="rsvpBox" style="max-width:560px">
+    <p class="rv" style="font-size:20px">We’re looking forward to celebrating with you.<br>Please let us know whether you can join us<br>by October 18, 2027</p>
+    <form id="rsvpForm" novalidate>
+      <div class="fld"><label for="f-name">Your Full Name*</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
+      <div class="fld"><label for="f-guest">Guest Name (If listed on your invite)</label><input type="text" id="f-guest" name="guest"></div>
+      <fieldset><legend>Will you be able to join us?*</legend>
+        <label class="opt radio"><input type="radio" name="attend" value="yes" required>Yes, with pleasure</label>
+        <label class="opt radio"><input type="radio" name="attend" value="no">Regrettably, I won’t be able to attend</label>
+      </fieldset>
+      <fieldset><legend>Meal Preference</legend>
+        <label class="opt"><input type="checkbox" name="meal" value="Beef">Beef</label>
+        <label class="opt"><input type="checkbox" name="meal" value="Chicken">Chicken</label>
+        <label class="opt"><input type="checkbox" name="meal" value="Fish / Seafood">Fish / Seafood</label>
+        <label class="opt"><input type="checkbox" name="meal" value="Vegetarian / Vegan">Vegetarian / Vegan</label>
+      </fieldset>
+      <div><label for="f-diet">Any dietary restrictions or allergies? (Please specify who, or write 'None')</label><input type="text" id="f-diet" name="diet"></div>
+      <p class="err" id="rsvpErr" role="alert"></p>
+      <button class="submit" type="submit">Submit RSVP</button>
+      <p class="note">Demo form: replies are saved in this browser only.</p>
+    </form>
+    <div class="thanks"><h2>Thank you!</h2><p id="thanksMsg"></p><button class="btn" type="button" id="rsvpAgain">Edit reply</button></div>
+  </div>
+  <footer class="foot sub"></footer>
+</section>
+
+<template id="subFoot">
+  <svg class="lf l" viewBox="0 0 140 205"><use href="#lf"/></svg><svg class="lf r" viewBox="0 0 140 205"><use href="#lf"/></svg>
+  <p class="script names" data-t="ab">Jennifer &amp; Theodore</p>
+  <p class="q">Questions before the big day? Email us at:<br><a data-t="email" href="mailto:hello@example.com">hello@example.com</a></p>
+  <a class="caps back" href="#invitation" style="margin-top:0">&lt; Back to invitation page</a>
+  <svg class="fseal" viewBox="0 0 300 60" style="margin-top:10px"><path d="M10 22C50 10 90 12 122 20L118 44C86 36 50 36 14 46Z M290 22C250 10 210 12 178 20L182 44C214 36 250 36 286 46Z" fill="#d5afb9"/><g transform="translate(150,30) scale(.38)"><use href="#seal"/><use href="#heartarrow"/></g></svg>
+</template>
+
+<script>
+/* ---------- edit your details here ---------- */
+const CONFIG = {
+  nameA: 'Jennifer',
+  nameB: 'Theodore',
+  date: '2027-09-29T15:00:00',          // ceremony start, local time
+  venue: ['Cindersap Estate,', 'Pelican Town,', 'Oklahoma'],
+  email: 'hello@example.com',
+  song: 'song.mp3',                      // put an mp3 next to index.html; a built-in chime plays if missing
+  links: { hotel1: '', hotel2: '', registry: '' }
+};
+
+/* ---------- fill in text from CONFIG ---------- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+$$('.foot.sub').forEach(f => f.append($('#subFoot').content.cloneNode(true)));
+const d = new Date(CONFIG.date);
+const T = {
+  a: CONFIG.nameA, b: CONFIG.nameB, ab: `${CONFIG.nameA} & ${CONFIG.nameB}`,
+  ia: CONFIG.nameA[0], ib: CONFIG.nameB[0],
+  day: d.getDate(), month: d.toLocaleString('en-US', { month: 'long' }), year: d.getFullYear(),
+  longdate: d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }),
+  email: CONFIG.email
+};
+$$('[data-t]').forEach(el => {
+  const k = el.dataset.t;
+  if (k === 'venue') { el.innerHTML = ''; CONFIG.venue.forEach((l, i) => { if (i) el.append(document.createElement('br')); el.append(l); }); }
+  else el.textContent = T[k];
+  if (k === 'email') el.href = 'mailto:' + CONFIG.email;
+});
+$('#sealTxt').textContent = `${T.ia} & ${T.ib}`;
+$$('[data-link]').forEach(a => { const u = CONFIG.links[a.dataset.link]; if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; } else a.addEventListener('click', e => e.preventDefault()); });
+
+/* ---------- scale the collage to the viewport ---------- */
+const fit = () => document.documentElement.style.setProperty('--s', Math.min(1, document.documentElement.clientWidth / 1024));
+fit(); addEventListener('resize', fit);
+
+/* ---------- pages ---------- */
+const PAGES = { envelope: "You're Invited", invitation: 'Invitation', details: 'Details', story: 'Our Story', rsvp: 'RSVP' };
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
+function route() {
+  const id = PAGES[location.hash.slice(1)] ? location.hash.slice(1) : 'envelope';
+  $$('.page').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  document.title = `${T.ab} · ${PAGES[id]}`;
+  scrollTo(0, 0);
+  $('#envBtn').classList.remove('open');
+  $$('#p-' + id + ' .rv:not(.in)').forEach((el, i) => {
+    if (id === 'envelope') { el.style.transitionDelay = i * .15 + 's'; setTimeout(() => el.classList.add('in'), 40); }
+    else { el.style.transitionDelay = ''; io.observe(el); }
+  });
+}
+addEventListener('hashchange', route); route();
+$('#envBtn').addEventListener('click', e => { e.currentTarget.classList.add('open'); setTimeout(() => location.hash = 'invitation', 480); });
+
+/* ---------- photos: drop photos/1.jpg … 7.jpg next to this file ---------- */
+$$('.photo[data-src]').forEach(el => { const im = new Image(); im.onload = () => { el.style.backgroundImage = `url("${el.dataset.src}")`; el.classList.add('has'); }; im.src = el.dataset.src; });
+
+/* ---------- countdown ---------- */
+function tick() {
+  let s = Math.max(0, Math.floor((d - Date.now()) / 1000));
+  const v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
+  $$('#cd b').forEach(b => b.textContent = b.dataset.u === 'd' ? v.d : String(v[b.dataset.u]).padStart(2, '0'));
+}
+tick(); setInterval(tick, 1000);
+
+/* ---------- record player ---------- */
+const rec = $('#record'), audio = new Audio(); let synth = false, ctx, timer, step = 0;
+audio.loop = true; audio.preload = 'none'; audio.src = CONFIG.song; audio.addEventListener('error', () => synth = true);
+const NOTES = [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 493.88, 587.33, 783.99, 987.77, 783.99, 587.33, 440, 523.25, 659.25, 880, 659.25, 523.25, 349.23, 440, 523.25, 698.46, 523.25, 440];
+function chime() {
+  const t = ctx.currentTime, o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+  o.type = 'sine'; o2.type = 'triangle'; o.frequency.value = NOTES[step % NOTES.length]; o2.frequency.value = o.frequency.value * 2; step++;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + 1.1);
+  o.connect(g); const g2 = ctx.createGain(); g2.gain.value = .25; o2.connect(g2).connect(g); g.connect(ctx.destination);
+  o.start(t); o2.start(t); o.stop(t + 1.2); o2.stop(t + 1.2);
+}
+function startSynth() { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); chime(); timer = setInterval(chime, 330); }
+function stopMusic() { audio.pause(); clearInterval(timer); rec.classList.remove('playing'); }
+rec.addEventListener('click', () => {
+  if (rec.classList.contains('playing')) return stopMusic();
+  rec.classList.add('playing');
+  if (synth) startSynth(); else audio.play().catch(() => { synth = true; if (rec.classList.contains('playing')) startSynth(); });
+});
+
+/* ---------- RSVP ---------- */
+const form = $('#rsvpForm'), box = $('#rsvpBox');
+function showThanks(r) { $('#thanksMsg').textContent = r.attend === 'yes' ? `We’ve saved your reply, ${r.name}. See you there!` : `We’ve saved your reply, ${r.name}. We’ll miss you.`; box.classList.add('done'); }
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(form), r = { name: (f.get('name') || '').trim(), guest: (f.get('guest') || '').trim(), attend: f.get('attend'), meal: f.getAll('meal'), diet: (f.get('diet') || '').trim(), at: new Date().toISOString() };
+  const err = !r.name ? 'Please enter your full name.' : !r.attend ? 'Please tell us whether you can join us.' : '';
+  $('#rsvpErr').textContent = err;
+  if (err) { (!r.name ? $('#f-name') : form.elements.attend[0]).focus(); return; }
+  try { localStorage.setItem('rsvp', JSON.stringify(r)); } catch (_) {}
+  showThanks(r); box.scrollIntoView({ block: 'start' });
+});
+$('#rsvpAgain').addEventListener('click', () => box.classList.remove('done'));
+</script>
+</body>
+</html>
